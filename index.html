@@ -1,0 +1,155 @@
+<!doctype html>
+function addToCart(id){
+cartItems += 1; cartCount.textContent = cartItems;
+toast.textContent = '🛒 Added to cart!';
+toast.classList.add('show');
+clearTimeout(addToCart._t);
+addToCart._t = setTimeout(()=> toast.classList.remove('show'), 1600);
+}
+
+
+function runSearch(){
+const q = document.getElementById('query').value.toLowerCase().trim();
+const cards = Array.from(grid.children);
+if(!q){ render(); return; }
+cards.forEach(c => c.remove());
+products.filter(p => [p.title, p.category].join(' ').toLowerCase().includes(q))
+.forEach(p => grid.insertAdjacentHTML('beforeend', productCard(p)));
+}
+
+
+// Filters
+document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+document.querySelectorAll('.chip').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+activeFilter = btn.dataset.filter;
+render();
+}));
+document.querySelectorAll('.category').forEach(cat => cat.addEventListener('click', (e)=>{
+activeFilter = cat.dataset.filter;
+document.querySelectorAll('.chip').forEach(b=>{ b.classList.toggle('active', b.dataset.filter===activeFilter); b.setAttribute('aria-selected', String(b.dataset.filter===activeFilter)); });
+}));
+
+
+// Scroll to deals
+document.getElementById('scrollToDeals').addEventListener('click', ()=> {
+document.getElementById('deals').scrollIntoView({behavior:'smooth'});
+});
+
+
+// Modal wiring
+const about = document.getElementById('aboutModal');
+document.getElementById('aboutBtn').addEventListener('click', ()=> about.showModal());
+document.getElementById('aboutBtn2').addEventListener('click', ()=> about.showModal());
+
+
+// Mobile nav toggle (simple demo)
+function toggleMobileNav(){
+const links = document.querySelector('.nav-links');
+const visible = getComputedStyle(links).display !== 'none';
+links.style.display = visible ? 'none' : 'flex';
+links.style.flexDirection = 'column';
+links.style.position = 'absolute';
+links.style.top = '64px';
+links.style.right = '1rem';
+links.style.background = 'white';
+links.style.padding = '.6rem';
+links.style.border = '1px solid rgba(0,0,0,.08)';
+links.style.borderRadius = '1rem';
+links.style.boxShadow = 'var(--shadow-lg)';
+}
+window.toggleMobileNav = toggleMobileNav;
+
+
+function subscribe(){
+const email = document.getElementById('email');
+toast.textContent = `🎉 Thanks, ${email.value}! You’re in!`;
+toast.classList.add('show');
+setTimeout(()=> toast.classList.remove('show'), 2000);
+email.value='';
+}
+
+
+// Init
+render();
+renderDeals();
+</script>
+</body>
+</html><!doctype html>
+function addToCart(id){
+cartItems += 1; cartCount.textContent = cartItems;
+toast.textContent = '🛒 Added to cart!';
+toast.classList.add('show');
+clearTimeout(addToCart._t);
+addToCart._t = setTimeout(()=> toast.classList.remove('show'), 1600);
+}
+
+
+function runSearch(){
+const q = document.getElementById('query').value.toLowerCase().trim();
+const cards = Array.from(grid.children);
+if(!q){ render(); return; }
+cards.forEach(c => c.remove());
+products.filter(p => [p.title, p.category].join(' ').toLowerCase().includes(q))
+.forEach(p => grid.insertAdjacentHTML('beforeend', productCard(p)));
+}
+
+
+// Filters
+document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+document.querySelectorAll('.chip').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+activeFilter = btn.dataset.filter;
+render();
+}));
+document.querySelectorAll('.category').forEach(cat => cat.addEventListener('click', (e)=>{
+activeFilter = cat.dataset.filter;
+document.querySelectorAll('.chip').forEach(b=>{ b.classList.toggle('active', b.dataset.filter===activeFilter); b.setAttribute('aria-selected', String(b.dataset.filter===activeFilter)); });
+}));
+
+
+// Scroll to deals
+document.getElementById('scrollToDeals').addEventListener('click', ()=> {
+document.getElementById('deals').scrollIntoView({behavior:'smooth'});
+});
+
+
+// Modal wiring
+const about = document.getElementById('aboutModal');
+document.getElementById('aboutBtn').addEventListener('click', ()=> about.showModal());
+document.getElementById('aboutBtn2').addEventListener('click', ()=> about.showModal());
+
+
+// Mobile nav toggle (simple demo)
+function toggleMobileNav(){
+const links = document.querySelector('.nav-links');
+const visible = getComputedStyle(links).display !== 'none';
+links.style.display = visible ? 'none' : 'flex';
+links.style.flexDirection = 'column';
+links.style.position = 'absolute';
+links.style.top = '64px';
+links.style.right = '1rem';
+links.style.background = 'white';
+links.style.padding = '.6rem';
+links.style.border = '1px solid rgba(0,0,0,.08)';
+links.style.borderRadius = '1rem';
+links.style.boxShadow = 'var(--shadow-lg)';
+}
+window.toggleMobileNav = toggleMobileNav;
+
+
+function subscribe(){
+const email = document.getElementById('email');
+toast.textContent = `🎉 Thanks, ${email.value}! You’re in!`;
+toast.classList.add('show');
+setTimeout(()=> toast.classList.remove('show'), 2000);
+email.value='';
+}
+
+
+// Init
+render();
+renderDeals();
+</script>
+</body>
+</html>
